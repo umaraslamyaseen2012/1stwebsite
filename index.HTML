@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderly — Travel & Explore</title>
+  <meta name="description" content="A simple, responsive travel website template perfect for GitHub Pages hosting." />
+  <style>
+    :root{
+      --accent:#0ea5a4;
+      --dark:#0f172a;
+      --muted:#64748b;
+      --card:#ffffff;
+      --bg:#f8fafc;
+      --shadow: 0 6px 18px rgba(2,6,23,0.08);
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:var(--dark);-webkit-font-smoothing:antialiased}
+
+    /* Header / Nav */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent;position:sticky;top:0;z-index:40}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-size:18px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none}
+
+    /* Mobile menu */
+    .menu-btn{display:none;padding:8px;border-radius:8px;background:transparent;border:1px solid transparent}
+    @media (max-width:900px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:40px 48px}
+    .hero h1{font-size:42px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px;line-height:1.5}
+    .search{display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);align-items:center}
+    .search input{flex:1;border:0;outline:none;padding:8px 10px;border-radius:8px}
+    .search button{background:var(--accent);border:0;color:white;padding:10px 12px;border-radius:8px}
+
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.7));padding:18px;border-radius:14px;box-shadow:var(--shadow)}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{flex:1;background:linear-gradient(180deg,#fff, #fbfdff);padding:12px;border-radius:10px;text-align:center}
+
+    /* Destinations */
+    .section{padding:28px 48px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card .img{height:180px;background-size:cover;background-position:center}
+    .card .content{padding:12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:#eef2f3}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+
+    /* Footer */
+    footer{padding:32px 48px;background:transparent;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive adjustments */
+    @media (max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 360px}}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;padding:24px}
+      .hero-card{order:2}
+      .hero p{display:block}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      footer{flex-direction:column;gap:12px;align-items:flex-start}
+      .hero h1{font-size:32px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    a{cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div>Wanderly</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">Explore the world</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <ul id="navList">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="cta" href="#book">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Find your next adventure.</h1>
+        <p class="muted">Hand-picked travel guides, curated tours, and handy planning tools — everything you need to plan an unforgettable trip.</p>
+
+        <div class="search" role="search" aria-label="Search trips">
+          <input id="searchInput" placeholder="Where do you want to go? e.g. Sri Lanka, Paris" />
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="hero-card" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Top Picks for October</div>
+              <div class="muted" style="font-size:13px">Tropical beaches • Historic cities • Mountain escapes</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:20px">45+</div>
+              <div class="muted" style="font-size:12px">Tours available</div>
+            </div>
+          </div>
+
+          <div class="stats" style="margin-top:12px">
+            <div class="stat">
+              <div style="font-weight:700">120k+</div>
+              <div class="muted" style="font-size:12px">Happy travelers</div>
+            </div>
+            <div class="stat">
+              <div style="font-weight:700">80+</div>
+              <div class="muted" style="font-size:12px">Destinations</div>
+            </div>
+            <div class="stat">
+              <div style="font-weight:700">24/7</div>
+              <div class="muted" style="font-size:12px">Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div style="font-weight:700;margin-bottom:8px">Featured Destination</div>
+        <div style="height:220px;background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60');background-size:cover;border-radius:10px"></div>
+        <div style="margin-top:10px">
+          <div style="font-weight:700">Maldives — Tropical Paradise</div>
+          <div class="muted" style="font-size:13px">7 days • From $1,299 • All inclusive</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a class="cta" href="#book">Book</a>
+            <a style="padding:10px 12px;border-radius:8px;background:#eef6f6;text-decoration:none;color:var(--dark)" href="#">Learn more</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="destinations" class="section">
+      <h2 style="margin:0 0 14px">Popular Destinations</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="content">
+            <div style="font-weight:700">Paris, France</div>
+            <div class="muted" style="font-size:13px">Romantic cafés, museums, and iconic architecture.</div>
+            <div class="tags"><span class="tag">City</span><span class="tag">Culture</span><span class="tag">Food</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="content">
+            <div style="font-weight:700">Sri Lanka</div>
+            <div class="muted" style="font-size:13px">Beaches, tea hills, wildlife safaris and ancient ruins.</div>
+            <div class="tags"><span class="tag">Beach</span><span class="tag">Nature</span><span class="tag">Heritage</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="content">
+            <div style="font-weight:700">Kyoto, Japan</div>
+            <div class="muted" style="font-size:13px">Temples, tranquil gardens and traditional ryokans.</div>
+            <div class="tags"><span class="tag">Historic</span><span class="tag">Culture</span><span class="tag">Food</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 style="margin:0 0 14px">Photo Gallery</h2>
+      <div class="gallery" aria-hidden="false">
+        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=60" alt="coastline"/>
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=60" alt="mountains"/>
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=60" alt="city night"/>
+        <img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=800&q=60" alt="temple"/>
+      </div>
+    </section>
+
+    <section id="book" class="section">
+      <h2 style="margin:0 0 14px">Quick Booking</h2>
+      <form style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px" id="bookForm">
+        <input name="name" placeholder="Full name" required style="padding:10px;border-radius:8px;border:1px solid #e6eef0" />
+        <input name="email" type="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid #e6eef0" />
+        <input name="destination" placeholder="Destination (e.g. Maldives)" style="padding:10px;border-radius:8px;border:1px solid #e6eef0" />
+        <input name="date" type="date" style="padding:10px;border-radius:8px;border:1px solid #e6eef0" />
+        <textarea name="notes" placeholder="Any special requests" style="grid-column:1/3;padding:10px;border-radius:8px;border:1px solid #e6eef0"></textarea>
+        <button type="submit" class="cta" style="grid-column:2/3;justify-self:end">Request Quote</button>
+      </form>
+      <div id="msg" style="margin-top:12px;color:var(--muted);font-size:14px"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div style="font-weight:700">Wanderly</div>
+      <div class="muted" style="font-size:13px">© <span id="year"></span> Wanderly Co. All rights reserved.</div>
+    </div>
+    <div class="muted">Built with pure HTML &amp; CSS — Host on GitHub Pages</div>
+  </footer>
+
+  <script>
+    // small interactive helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    menuBtn.addEventListener('click', ()=>{
+      if(navList.style.display === 'flex') navList.style.display = '';
+      else navList.style.display = 'flex';
+      navList.style.flexDirection = 'column';
+      navList.style.position = 'absolute';
+      navList.style.right = '18px';
+      navList.style.top = '64px';
+      navList.style.background = 'white';
+      navList.style.padding = '12px';
+      navList.style.borderRadius = '8px';
+      navList.style.boxShadow = 'var(--shadow)';
+    });
+
+    // Simple search behavior (filters destination cards by text)
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('searchInput');
+    searchBtn.addEventListener('click', ()=>{
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      if(!q){
+        cards.forEach(c=>c.style.display='flex');
+        return;
+      }
+      cards.forEach(c=>{
+        const text = c.innerText.toLowerCase();
+        c.style.display = text.includes(q)?'flex':'none';
+      });
+    });
+
+    // Book form: prevent real submission and show message
+    const form = document.getElementById('bookForm');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      msg.textContent = 'Thanks! Your request has been noted — this demo page does not send emails. To enable real booking, connect a backend or a form provider.';
+      form.reset();
+    });
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        const el = document.querySelector(href);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      })
+    });
+  </script>
+</body>
+</html>
